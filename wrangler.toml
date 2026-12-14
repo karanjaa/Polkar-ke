@@ -1,9 +1,18 @@
-# Cloudflare Pages configuration.
+# Cloudflare configuration for the polkar-ke project.
 #
-# This pins the build output directory in version control, so the deploy step
-# cannot fail with "The 'assets' property in your configuration is missing the
-# required 'directory' property" even if the dashboard setting is blank.
+# This deploys via `npx wrangler deploy` (Workers Builds), NOT
+# `wrangler pages deploy`. So the build output must be declared under [assets];
+# without it the deploy fails with:
+#   "Missing entry-point to Worker script or to assets directory"
 #
-# The project name must match the Pages project ("polkar-ke").
+# The dashboard's "build output directory" setting is a Pages concept and is
+# ignored here — this file is the source of truth.
 name = "polkar-ke"
-pages_build_output_dir = "dist"
+compatibility_date = "2026-12-14"
+
+[assets]
+directory = "./dist"
+# Client-side routing: any path that is not a real file gets index.html with a
+# 200, so /shipping and /request?tier=bulk-import survive a hard refresh.
+# This replaces public/_redirects, which only Pages honours.
+not_found_handling = "single-page-application"

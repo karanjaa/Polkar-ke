@@ -164,8 +164,24 @@ onlyBuiltDependencies:
   - esbuild
 ```
 
-`wrangler.toml` declares `pages_build_output_dir = "dist"` so the deploy step knows what to
-publish. Keep the `name` in it equal to the Pages project name.
+`wrangler.toml` is the deploy contract and must stay in step with how the project is wired:
+
+```toml
+name = "polkar-ke"                 # must match the Cloudflare project name
+compatibility_date = "2026-12-14"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+```
+
+Deployment on this project uses `npx wrangler deploy` (Workers Builds), **not** `wrangler pages
+deploy`. If the build succeeds but the deploy fails with *"Missing entry-point to Worker script
+or to assets directory"*, the `[assets]` block is missing or the directory is wrong. If it fails
+with *"The 'assets' property is missing the required 'directory' property"*, same cause.
+
+`not_found_handling = "single-page-application"` provides the SPA fallback on Workers; the
+`public/_redirects` file only works on Pages, and is kept in case the project moves there.
 
 GitHub Pages needs `base: '/repo-name/'` in `vite.config.js` and does not read `_redirects` — it
 needs a `404.html` copy of `index.html` instead.
