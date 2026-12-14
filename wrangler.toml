@@ -1,0 +1,9 @@
+# Cloudflare Pages configuration.
+#
+# This pins the build output directory in version control, so the deploy step
+# cannot fail with "The 'assets' property in your configuration is missing the
+# required 'directory' property" even if the dashboard setting is blank.
+#
+# The project name must match the Pages project ("polkar-ke").
+name = "polkar-ke"
+pages_build_output_dir = "dist"

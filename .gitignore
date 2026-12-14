@@ -18,3 +18,8 @@ dist
 .DS_Store
 Thumbs.db
 *.log
+
+# Local-only: OneDrive/Windows workaround for pnpm's linker. Tracking this file
+# makes Cloudflare Pages build it as a monorepo (pnpm --filter ...), which
+# matches nothing and silently builds an empty dist/.
+pnpm-workspace.yaml
