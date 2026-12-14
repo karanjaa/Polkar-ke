@@ -147,6 +147,11 @@ The SPA fallback is already handled: `public/_redirects` (`/* /index.html 200`) 
 `dist/` and is honoured by both Cloudflare Pages and Netlify. Without that line, deep links like
 `/request?tier=bulk-import` 404 on refresh while working fine in the dev server.
 
+**Do not remove `packages: ['.']` from `pnpm-workspace.yaml`.** Cloudflare Pages builds with
+pnpm 9, which refuses to install when that file exists without a `packages` field — the build
+fails at the "Installing" stage with `ERROR packages field missing or empty`. Local pnpm 11 only
+needs the file for its settings, which is how this bit us once.
+
 GitHub Pages needs `base: '/repo-name/'` in `vite.config.js` and does not read `_redirects` — it
 needs a `404.html` copy of `index.html` instead.
 
