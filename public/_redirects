@@ -1,6 +1,0 @@
-/*  /index.html  200
-
-# SPA fallback. The site routes on the client (/, /shipping, /request, and
-# /request?tier=…), so any path the server does not have on disk must return
-# index.html with a 200 rather than a 404. Honoured by Netlify and Cloudflare
-# Pages. On other hosts, configure the same rewrite at the CDN layer.

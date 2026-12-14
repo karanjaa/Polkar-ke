@@ -143,9 +143,11 @@ free HTTPS, free DNS).
 - Output directory: `dist`
 - Node version: 20 or newer
 
-The SPA fallback is already handled: `public/_redirects` (`/* /index.html 200`) is copied into
-`dist/` and is honoured by both Cloudflare Pages and Netlify. Without that line, deep links like
-`/request?tier=bulk-import` 404 on refresh while working fine in the dev server.
+**Do not re-add a `public/_redirects` file.** The SPA fallback comes from
+`not_found_handling = "single-page-application"` in `wrangler.toml`. A `/* → /index.html 200`
+rule looks right but Cloudflare rejects it at deploy time with *"Infinite loop detected in this
+rule"* (the `.html` stripping re-triggers it), which fails the build after everything else has
+succeeded. This project deploys as **Workers static assets**, not Pages.
 
 **`pnpm-workspace.yaml` is deliberately NOT committed.** It exists only for this OneDrive
 machine (hoisted linker, local store) and is in `.gitignore`. When Cloudflare's build sees a
@@ -180,11 +182,11 @@ deploy`. If the build succeeds but the deploy fails with *"Missing entry-point t
 or to assets directory"*, the `[assets]` block is missing or the directory is wrong. If it fails
 with *"The 'assets' property is missing the required 'directory' property"*, same cause.
 
-`not_found_handling = "single-page-application"` provides the SPA fallback on Workers; the
-`public/_redirects` file only works on Pages, and is kept in case the project moves there.
+`not_found_handling = "single-page-application"` provides the SPA fallback on Workers. There is no
+`_redirects` file — Workers parses that format and rejects the usual SPA rule as an infinite loop.
 
-GitHub Pages needs `base: '/repo-name/'` in `vite.config.js` and does not read `_redirects` — it
-needs a `404.html` copy of `index.html` instead.
+GitHub Pages would need `base: '/repo-name/'` in `vite.config.js` and a `404.html` copy of
+`index.html`.
 
 ## Going live on polkar.ke
 
