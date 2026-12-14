@@ -1,0 +1,20 @@
+# dependencies (pnpm store is local to this workspace, not source)
+node_modules
+.pnpm-store
+
+# build output
+dist
+.vite
+
+# generated test bundle
+.smoke
+
+# env / secrets
+.env
+.env.*
+*.local
+
+# editor / OS
+.DS_Store
+Thumbs.db
+*.log

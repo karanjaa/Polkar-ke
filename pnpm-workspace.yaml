@@ -1,0 +1,12 @@
+# pnpm settings live here in pnpm 10+ (not in package.json's "pnpm" field).
+storeDir: .pnpm-store
+# This project lives on OneDrive, where pnpm's default symlink/junction layout
+# breaks Node's ESM resolver ("Cannot find package 'rollup'"). A hoisted,
+# npm-style node_modules uses real directories and avoids the problem entirely.
+nodeLinker: hoisted
+# Don't run an implicit install before every `pnpm run` task.
+verifyDepsBeforeRun: false
+# esbuild ships a native binary via a postinstall script; pnpm blocks those by
+# default, so it has to be allow-listed explicitly.
+onlyBuiltDependencies:
+  - esbuild
