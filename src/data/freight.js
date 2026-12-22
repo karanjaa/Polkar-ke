@@ -21,7 +21,7 @@ export const MODES = [
     id: 'air',
     label: 'Air freight',
     short: 'Air',
-    note: '5–10 days · billed on chargeable weight',
+    note: '10–15 working days · billed on chargeable weight',
     divisor: 6000, // cm³ per kg
   },
 ]

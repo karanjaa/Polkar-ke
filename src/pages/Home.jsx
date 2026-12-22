@@ -64,7 +64,7 @@ export default function Home() {
             <SeedImage seed={HERO_IMAGE_SEED} alt="Parcels consolidated for shipment" size={1000} />
             <div className="hero__chip">
               <span className="hero__chip-label">Route</span>
-              <span className="hero__chip-name">China → Nairobi · 5–10 days by air</span>
+              <span className="hero__chip-name">China → Nairobi · 10–15 working days by air</span>
             </div>
           </div>
         </div>
