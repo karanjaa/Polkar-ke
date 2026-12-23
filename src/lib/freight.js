@@ -4,6 +4,7 @@
 // ---------------------------------------------------------------------------
 import { MODES, RATES } from '../data/freight.js'
 import { formatMoney } from './money.js'
+import { pick } from './i18n.js'
 
 const round = (value, places = 2) => {
   const factor = 10 ** places
@@ -67,10 +68,22 @@ function formatNum(value, places = 2) {
 }
 
 /** Human-readable note explaining why the billed weight differs. */
-export function billingNote(result) {
+export function billingNote(result, lang = 'en') {
   if (result.billedOn === 'volumetric') {
-    return `Light for its size — billed on volumetric weight (${result.volumetricKg} kg), not actual weight (${result.actualKg} kg).`
+    return pick(
+      {
+        en: `Light for its size — billed on volumetric weight (${result.volumetricKg} kg), not actual weight (${result.actualKg} kg).`,
+        zh: `体积大但重量轻——按体积重量（${result.volumetricKg} kg）计费，而不是实际重量（${result.actualKg} kg）。`,
+      },
+      lang,
+    )
   }
 
-  return `Billed on actual weight (${result.actualKg} kg), which is heavier than its volumetric weight.`
+  return pick(
+    {
+      en: `Billed on actual weight (${result.actualKg} kg), which is heavier than its volumetric weight.`,
+      zh: `按实际重量（${result.actualKg} kg）计费，它比体积重量更大。`,
+    },
+    lang,
+  )
 }

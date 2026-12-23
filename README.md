@@ -70,6 +70,23 @@ Money is stored in **cents** everywhere (`1250` → `$12.50`), so totals never d
 
 ---
 
+## Languages (English / 中文)
+
+A toggle in the header switches the whole site between English and Chinese. The choice is saved
+in `localStorage` (`polkar-lang`); first-time visitors get Chinese if their browser language is
+Chinese, otherwise English.
+
+How text is stored: any user-facing value can be a plain string or `{ en, zh }`. React components
+render it with `t()` from `src/i18n.jsx`; pure library code (used by node scripts) calls `pick()`
+from `src/lib/i18n.js`. Select options in `src/data/services.js` are `{ value, label }` — `value`
+is the stable stored value, `label` is the bilingual display text.
+
+Adding a language: add it to `LANGS` in `src/lib/i18n.js`, then add that language's key to the
+`{ en, zh }` objects and the `TITLES` / `DESCRIPTIONS` map in `src/i18n.jsx`.
+
+The WhatsApp brief is generated in the visitor's chosen language too (`buildRequestText`,
+`whatsappLink`, `validateRequest` all take an optional `lang` argument — default `'en'`).
+
 ## The freight estimator
 
 `src/lib/freight.js` is pure maths (no React), so it is directly unit-testable:
