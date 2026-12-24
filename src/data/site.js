@@ -36,7 +36,7 @@ export const CURRENCY = {
 //   formspreeEndpoint — optional silent POST if you ever want a form inbox too.
 // ---------------------------------------------------------------------------
 export const SOURCING = {
-  email: 'rkaranja096@gmail.com',
+  email: 'hello@polkar.ke',
   whatsapp: '254797822655',
   whatsappDisplay: '+254 797 822 655',
   formspreeEndpoint: '',
